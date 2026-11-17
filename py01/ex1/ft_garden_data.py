@@ -7,6 +7,7 @@ class Plant:
     def show(self) -> None:
         print(f"{self.name}: {self.height} cm, {self.age} days old.")
 
+
 def main() -> None:
     print("=== Garden Plant Registry ===")
 
@@ -20,7 +21,7 @@ def main() -> None:
     sunflower.height = 80
     sunflower.age = 45
 
-    cactus= Plant()
+    cactus = Plant()
     cactus.name = "cactus"
     cactus.height = 15
     cactus.age = 120

@@ -15,6 +15,7 @@ class Plant:
     def age(self) -> None:
         self.days += 1
 
+
 def main() -> None:
     print("=== Garden Plant Growth ===")
 
