@@ -4,15 +4,15 @@ import sys
 def main() -> None:
     print("=== Player Score Analytics ===")
 
-    scores: list[int] = []           
+    scores: list[int] = []
 
-    for arg in sys.argv[1:]:                    
+    for arg in sys.argv[1:]:
         try:
             scores.append(int(arg))
         except ValueError:
             print(f"Invalid parameter: '{arg}'")
 
-    if len(scores) == 0:                        
+    if len(scores) == 0:
         print("No scores provided. Usage: "
               "python3 ft_score_analytics.py <score1> <score2> ...")
         return

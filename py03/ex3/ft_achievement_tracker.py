@@ -7,23 +7,24 @@ ACHIEVEMENTS: list[str] = [
     "Crafting Genius", "World Savior", "Hidden Path Finder",
 ]
 
+
 def gen_player_achievements() -> set[str]:
-    count = random.randint(5,9)
-    return set(random.sample(ACHIEVEMENTS ,count))
+    count = random.randint(5, 9)
+    return set(random.sample(ACHIEVEMENTS, count))
 
 
 def main() -> None:
     print("=== Achievement Tracker System ===\n")
 
-    players : list[tuple[str,set[str]]] = [
+    players: list[tuple[str, set[str]]] = [
         ("Alice", gen_player_achievements()),
         ("Bob", gen_player_achievements()),
         ("Charlie", gen_player_achievements()),
         ("Dylan", gen_player_achievements()),
-]
+    ]
     for name, ach in players:
         print(f"Player {name}: {ach}")
-    
+
     all_ach: set[str] = set()
 
     for name, ach in players:
