@@ -8,7 +8,7 @@ def main() -> None:
 
     for arg in sys.argv[1:]:
         try:
-            scores.append(int(arg))
+            scores = scores + [int(arg)]
         except ValueError:
             print(f"Invalid parameter: '{arg}'")
 

@@ -19,7 +19,7 @@ def main() -> None:
     scores = {name: random.randint(0, 1000) for name in all_caps}
     print(f"Score dict: {scores}")
 
-    average = sum(scores.values()) / len(scores)
+    average = sum([scores[name] for name in scores]) / len(scores)
     print(f"Score average is {round(average, 2)}")
 
     high = {name: scores[name] for name in scores if scores[name] > average}

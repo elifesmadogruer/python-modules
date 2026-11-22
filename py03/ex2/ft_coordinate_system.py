@@ -12,11 +12,11 @@ def get_player_pos() -> tuple[float, float, float]:
             print("Invalid syntax")
             continue
 
-        values: list[float] = []
+        values: tuple[float, ...] = ()
         ok = True
         for p in (x_str, y_str, z_str):
             try:
-                values.append(float(p))
+                values = values + (float(p),)
             except ValueError as e:
                 print(f"Error on parameter '{p.strip()}': {e}")
                 ok = False
@@ -35,20 +35,17 @@ def distance(a: tuple[float, float, float],
 def main() -> None:
     print("=== Game Coordinate System ===")
 
-    try:
-        print("\nGet a first set of coordinates")
-        pos1 = get_player_pos()
-        print(f"Got a first tuple: {pos1}")
-        print(f"It includes: X={pos1[0]}, Y={pos1[1]}, Z={pos1[2]}")
-        center = (0.0, 0.0, 0.0)
-        print(f"Distance to center: {round(distance(center, pos1), 4)}")
+    print("\nGet a first set of coordinates")
+    pos1 = get_player_pos()
+    print(f"Got a first tuple: {pos1}")
+    print(f"It includes: X={pos1[0]}, Y={pos1[1]}, Z={pos1[2]}")
+    center = (0.0, 0.0, 0.0)
+    print(f"Distance to center: {round(distance(center, pos1), 4)}")
 
-        print("\nGet a second set of coordinates")
-        pos2 = get_player_pos()
-        print("Distance between the 2 sets of coordinates: "
-              f"{round(distance(pos1, pos2), 4)}")
-    except (EOFError, KeyboardInterrupt):
-        print("\nInput interrupted - exiting.")
+    print("\nGet a second set of coordinates")
+    pos2 = get_player_pos()
+    print("Distance between the 2 sets of coordinates: "
+          f"{round(distance(pos1, pos2), 4)}")
 
 
 if __name__ == "__main__":

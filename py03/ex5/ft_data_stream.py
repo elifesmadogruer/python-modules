@@ -20,7 +20,9 @@ def consume_event(
 ) -> typing.Generator[tuple[str, str], None, None]:
     while len(events) > 0:
         index = random.randrange(len(events))
-        yield events.pop(index)
+        event = events[index]
+        del events[index]
+        yield event
 
 
 def main() -> None:
@@ -33,7 +35,7 @@ def main() -> None:
 
     events: list[tuple[str, str]] = []
     for _ in range(10):
-        events.append(next(stream))
+        events = events + [next(stream)]
     print(f"Built list of 10 events: {events}")
 
     for event in consume_event(events):
